@@ -18,7 +18,7 @@ export async function serve(port=0, host='127.0.0.1') {
       try {
         const data = await readFile('dist/'+name)
         res.writeHead(200, {'Content-Type':(types[extname(name)] ?? 'application/octet-stream'),
-          'Cache-Control':'no-store'}).end(data)
+          'Cache-Control':name.startsWith('art/') || name.startsWith('fonts/') ? 'public, max-age=600' : 'no-store'}).end(data)
         return
       } catch { /* Missing file */ }
     }

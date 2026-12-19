@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {mkdir} from 'node:fs/promises'
-import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright'
 import {serve} from './serve.mjs'
 
@@ -10,8 +9,8 @@ const offline = process.argv.includes('--offline')
 const save = process.argv.includes('--screenshots')
 const published = 'https://loaff123.github.io/quoteleaf-server/'
 const repo = 'https://github.com/loaff123/quoteleaf-server'
-const local = live || offline ? null : await serve()
-const url = live ? published : offline ? pathToFileURL('dist/index.html').href : local.url
+const local = live ? null : await serve()
+const url = live ? published : local.url
 const folder = save ? 'docs/screenshots' : 'artifacts'
 await mkdir(folder, {recursive:true})
 await mkdir('artifacts', {recursive:true})
@@ -36,7 +35,7 @@ try {
       assets.add(new URL(target).pathname.split('/').pop())
     })
     const response = await page.goto(url,{waitUntil:'load',timeout:45000})
-    assert.ok(offline || response.status()===200, 'HTTP '+response?.status())
+    assert.ok(response.status()===200, 'HTTP '+response?.status())
     assert.equal(page.url(),url)
     const at = selector => page.locator(selector)
     const content = selector => at(selector).innerText()
@@ -69,6 +68,7 @@ try {
     if (!mobile) assert.ok((await at('#paper [data-total]').boundingBox()).y<height-30)
     await shot()
     if (mobile) await shot('-full',true)
+    if (offline) await context.setOffline(true)
     const original = await at('#paper').innerHTML()
     await click('#raise')
     assert.equal(await at('#qty-0').inputValue(),'3')
@@ -141,6 +141,10 @@ try {
     await totals('A$291.75','A$757.63')
     assert.deepEqual(errors,[])
     console.log('PASS',name,width,height,'layout, assets, cost, customer document, 中文, reset, hours, revision restore, loss, keyboard, no browser errors')
+    if (offline) {
+      await context.setOffline(false)
+      console.log('PASS',name,'no network required after loading')
+    }
     if (live) {
       const opened = context.waitForEvent('page',{timeout:30000})
       await click('#source')

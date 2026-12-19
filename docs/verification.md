@@ -28,3 +28,17 @@ node scripts/merchant-test.mjs
 - Moving straight from a quantity input to a revision lost a click during a redraw. The timeline now commits before selecting the requested revision. Both a mouse and a touch regression test pass. Invalid input survives language changes. A missing variable during the animation change briefly broke initial render. The corrected build passed both viewports.
 
 Results apply to Chromium emulation, the fictional fixture and SQLite. The Cloud browser control for an existing signed-in desktop session failed to start. The reproducible checks use independent headless Chromium contexts. Screenshots in this repository were generated from the local static build.
+
+## Public verification
+
+[GitHub Pages deployment 50470181141](https://github.com/loaff123/quoteleaf-server/actions/runs/50470181141) succeeded for site commit `72bb51f6370b8aeee8f6e69fea7ad1577ec2dab9`, built from [source cf3f4e6](https://github.com/loaff123/quoteleaf-server/commit/cf3f4e60de55caf3cc2ef5caa4933af2b88528b6). The Pages API reported `built` on `gh-pages` at the branch root.
+
+Fresh signed-out Chromium desktop and touch-mobile contexts opened [the public project path](https://loaff123.github.io/quoteleaf-server/) after deployment. Both loaded the local assets, passed the interaction suite above without browser errors, opened the public GitHub repository from the navigation and followed its English README demo URL back to the interactive page. The five screenshots from Pages matched the corresponding local PNGs byte for byte. The public customer export and direct printout passed the same A4 and privacy checks as the merchant export.
+
+```sh
+pnpm test:ui --live
+.venv/bin/python scripts/check_pdf.py artifacts/customer.pdf artifacts/direct.pdf
+pnpm test:ui --live --offline
+```
+
+The optional offline run disconnects **after** the first successful load, performs the interactions and reconnects for the two GitHub links. Both live viewports passed. The browser caches fonts and art. All amounts are computed from the inputs. This test does not establish a cold offline launch. Cloud browser policy blocked direct `file://` navigation. An initial offline run against the local preview also lost artwork on language change because it prohibited all asset caching. The preview now allows fonts and artwork to be cached for ten minutes, and `pnpm test:ui --offline` passed at both sizes. Use HTTP for extracted ZIP files.
