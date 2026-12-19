@@ -1,0 +1,118 @@
+#account[hidden], #account-bar[hidden] { display: none }
+#account {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: #f2f6f0;
+}
+#auth {
+  color: #153e32;
+  width: min(100%, 414px);
+  border: 1px solid #dde5df;
+  background: white;
+  padding: clamp(21px, 4vw, 36px);
+  border-radius: 20px;
+  box-shadow: 0 16px 60px #1736220d;
+}
+#auth .account-title {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font: 600 24px Fraunces, Georgia, serif;
+  letter-spacing: -1px;
+}
+#auth button, #account-bar button {
+  font: 600 14px 'DM Sans', sans-serif;
+  letter-spacing: 0;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px 12px;
+  border: none;
+  color: #245143;
+  background: transparent;
+}
+#account-language { margin-left: auto }
+#auth .account-art { display: block; width: 62%; margin: 18px auto }
+#auth h1 {
+  font: 550 clamp(24px, 5vw, 29px) Fraunces, Georgia, serif;
+  letter-spacing: -.8px;
+  margin: 0;
+  text-align: center;
+}
+#auth p, #auth small {
+  display: block;
+  font-size: 13px;
+  color: #50685e;
+  line-height: 1.45;
+  margin: 7px auto;
+  text-align: center;
+}
+#auth small { text-align: left; font-size: 12px }
+#auth .auth-modes {
+  background: #eff4ef;
+  border-radius: 10px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 24px;
+}
+#auth .auth-modes [aria-pressed=true] { background: white; box-shadow: 0 1px 5px #213e2820 }
+#auth label { font-size: 14px; font-weight: 600; display: block; margin: 16px 0 6px }
+#auth input, #account-bar select {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #cedbd4;
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: 10px;
+}
+#auth button:hover, #account-bar button:hover { background: #e3eee6 }
+#auth #authenticate {
+  margin-top: 12px;
+  background: #174e3f;
+  padding: 12px;
+  color: white;
+  width: 100%;
+  font-size: 15px;
+}
+#auth #authenticate:hover { background: #0f3b2c }
+#account-bar {
+  background: #e9f1e8;
+  border-bottom: 1px solid #d4e2d7;
+  color: #183d32;
+  font-size: 14px;
+}
+.account-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-inline: auto;
+  padding: 10px 0;
+  width: min(1240px, 92%);
+}
+#signed-in {
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 22%;
+  margin-right: auto;
+}
+#account-bar select { width: min(35vw, 370px); padding: 7px }
+#account-bar #new-quote { background: #174e3f; color: white }
+#account-bar #new-quote:hover { background: #0e392e }
+#auth #auth-error, #account-error { color: #952e1d; text-align: center; padding: 9px; margin: 0 }
+#auth #auth-error:empty, #account-error:empty { display: none }
+@media (max-width: 810px) {
+  .account-controls { display: grid; grid-template-columns: 1fr auto auto; padding: 8px 0 }
+  #signed-in { grid-column: 1 / span 2; max-width: 100% }
+  #account-bar #logout { grid-area: 1 / 3 }
+  #account-bar label { position: absolute; clip-path: inset(50%) }
+  #account-bar select { width: 100%; min-width: 0; font-size: 16px }
+  #account-bar button { padding: 9px 7px }
+}
+@media print {
+  #account, #account-bar { display: none !important }
+}

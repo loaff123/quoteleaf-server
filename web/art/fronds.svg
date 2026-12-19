@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 206" fill="none" stroke="#a3c890" stroke-width="1.2">
+<defs>
+<g id="branch">
+<path d="M11 185Q57 71 218 13"/>
+<path d="M28 151C22 117 32 90 46 79Q45 119 28 151ZM30 147Q70 104 111 114Q82 139 30 147ZM48 122Q38 73 74 42Q67 94 48 122ZM55 113Q90 78 137 88Q109 108 55 113ZM78 93Q77 51 113 23Q101 68 78 93ZM90 84Q125 52 170 66Q134 83 90 84ZM119 63Q125 25 152 14Q140 43 119 63ZM127 57Q166 31 202 46Q161 58 127 57ZM155 43Q171 12 191 6Q183 25 155 43ZM174 34Q202 11 239 6Q219 28 174 34Z"/>
+</g>
+</defs>
+<use href="#branch" transform="translate(47 -12) rotate(5)"/>
+<use href="#branch" transform="translate(52 -97) rotate(55) scale(.79)"/>
+</svg>

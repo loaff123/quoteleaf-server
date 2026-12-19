@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Quoteleaf</title>
+  <link rel="icon" href="./art/logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./merchant.css">
+  <script type="module" src="./merchant.js"></script>
+</head>
+<body>
+  <section id="account" hidden>
+    <form id="auth" method="post">
+      <div class="account-title">
+        <img src="./art/logo.svg" alt="" width="32" height="32">Quoteleaf
+        <button type="button" id="account-language"></button>
+      </div>
+      <img class="account-art" src="./art/garden.png" alt="">
+      <h1 data-en="Merchant workspace" data-zh="商家工作区"></h1>
+      <p data-en="Save revisions and print customer quotes."
+         data-zh="保存版本并打印客户报价单。"></p>
+      <div class="auth-modes">
+        <button type="button" id="login" data-en="Sign in" data-zh="登录"></button>
+        <button type="button" id="register" data-en="Create account" data-zh="注册"></button>
+      </div>
+      <label for="username" data-en="Username" data-zh="用户名"></label>
+      <input id="username" name="username" required autocomplete="username" autocapitalize="none"
+             spellcheck="false" pattern="[a-z0-9_.\-]{3,64}" maxlength="64" aria-describedby="username-hint">
+      <small id="username-hint" data-en="3–64 lowercase letters, digits or . _ -" data-zh="3 至 64 个小写英文字母、数字或 . _ -"></small>
+      <label for="password" data-en="Password" data-zh="密码"></label>
+      <input type="password" required id="password" name="password" autocomplete="current-password"
+             minlength="12" maxlength="128" aria-describedby="password-hint">
+      <small id="password-hint" data-en="12–128 characters" data-zh="12 至 128 个字符"></small>
+      <p id="auth-error" role="alert"></p>
+      <button type="submit" id="authenticate"></button>
+    </form>
+  </section>
+  <section id="account-bar" hidden>
+    <div class="account-controls">
+      <span id="signed-in"></span>
+      <label for="quote-select" data-en="My quotes" data-zh="我的报价"></label>
+      <select id="quote-select"></select>
+      <button type="button" id="new-quote" data-en="+ New quote" data-zh="＋ 新建报价"></button>
+      <button type="button" id="reload" data-en="Reload" data-zh="重新加载"></button>
+      <button type="button" id="logout" data-en="Sign out" data-zh="退出"></button>
+    </div>
+    <p id="account-error" role="alert"></p>
+  </section>
+  <div id="root"></div>
+  <noscript>Enable JavaScript to use Quoteleaf. 请启用 JavaScript。</noscript>
+</body>
+</html>
